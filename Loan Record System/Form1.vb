@@ -1,0 +1,289 @@
+﻿
+Imports MySql.Data.MySqlClient
+
+Public Class Form1
+
+    Dim db As New DbConn()
+
+    ' Load all data into DataGridView
+    Private Sub LoadData()
+        Using conn As MySqlConnection = db.GetConnection()
+            Dim query As String = "SELECT * FROM customer"
+            Dim adapter As New MySqlDataAdapter(query, conn)
+            Dim table As New DataTable()
+            adapter.Fill(table)
+            DataGridView1.DataSource = table
+        End Using
+        DataGridView1.ClearSelection()
+    End Sub
+
+    ' Clear TextBoxes
+    Private Sub ClearFields()
+        txtCustomerID.Clear() ' hidden textbox for ID
+        txtFullName.Clear()
+        txtAddress.Clear()
+        txtContact.Clear()
+        txtValidID.Clear()
+        txtSearch.Clear()
+    End Sub
+
+    ' ✅ Input Validation
+    Private Function ValidateFields() As Boolean
+        If String.IsNullOrWhiteSpace(txtFullName.Text) Then
+            MessageBox.Show("Fullname is required!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtFullName.Focus()
+            Return False
+        End If
+        If String.IsNullOrWhiteSpace(txtAddress.Text) Then
+            MessageBox.Show("Address is required!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtAddress.Focus()
+            Return False
+        End If
+        If String.IsNullOrWhiteSpace(txtContact.Text) Then
+            MessageBox.Show("Contact Number is required!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtContact.Focus()
+            Return False
+        End If
+        If String.IsNullOrWhiteSpace(txtValidID.Text) Then
+            MessageBox.Show("Valid ID is required!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtValidID.Focus()
+            Return False
+        End If
+        Return True
+    End Function
+
+    ' Form Load
+    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        LoadData()
+    End Sub
+
+    ' LOAD BUTTON
+    Private Sub btnLoad_Click(sender As Object, e As EventArgs) Handles btnLoadData.Click
+        LoadData()
+        ClearFields()
+        MessageBox.Show("All records loaded successfully!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
+    End Sub
+
+    ' SAVE BUTTON
+    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+        If Not ValidateFields() Then Exit Sub
+
+        If Not String.IsNullOrWhiteSpace(txtCustomerID.Text) Then
+            MessageBox.Show("Record already exists. Please use the UPDATE button instead.")
+            Exit Sub
+        End If
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                conn.Open()
+                Dim query As String = "INSERT INTO customer (Fullname, Address, ContactNumber, ValidID) VALUES (@Fullname, @Address, @ContactNumber, @ValidID)"
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@Fullname", txtFullName.Text)
+                    cmd.Parameters.AddWithValue("@Address", txtAddress.Text)
+                    cmd.Parameters.AddWithValue("@ContactNumber", txtContact.Text)
+                    cmd.Parameters.AddWithValue("@ValidID", txtValidID.Text)
+                    Dim rows = cmd.ExecuteNonQuery()
+                    If rows = 0 Then
+                        MessageBox.Show("No record saved. Something went wrong.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Exit Sub
+                    End If
+                End Using
+            End Using
+            MessageBox.Show("Record Saved!")
+            LoadData()
+            ClearFields()
+        Catch ex As Exception
+            MessageBox.Show("Error saving record: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    ' UPDATE BUTTON
+    Private Sub btnUpdate_Click(sender As Object, e As EventArgs) Handles btnUpdate.Click
+        Dim idToUpdate As String = GetCustomerIDFromSelection()
+        If String.IsNullOrWhiteSpace(idToUpdate) Then
+            MessageBox.Show("Please select a record to update.")
+            Exit Sub
+        End If
+
+        If Not ValidateFields() Then Exit Sub
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                conn.Open()
+
+                ' Check kung may existing data at compare
+                Dim checkQuery As String = "SELECT Fullname, Address, ContactNumber, ValidID 
+                                        FROM customer 
+                                        WHERE Customer_ID=@Customer_ID"
+                Using checkCmd As New MySqlCommand(checkQuery, conn)
+                    checkCmd.Parameters.AddWithValue("@Customer_ID", idToUpdate)
+                    Using reader As MySqlDataReader = checkCmd.ExecuteReader()
+                        If reader.Read() Then
+                            If reader("Fullname").ToString() = txtFullName.Text.Trim() AndAlso
+                           reader("Address").ToString() = txtAddress.Text.Trim() AndAlso
+                           reader("ContactNumber").ToString() = txtContact.Text.Trim() AndAlso
+                           reader("ValidID").ToString() = txtValidID.Text.Trim() Then
+                                MessageBox.Show("No changes detected in the record.")
+                                Exit Sub
+                            End If
+                        End If
+                    End Using
+                End Using
+
+                ' Update query
+                Dim query As String = "UPDATE customer 
+                                   SET Fullname=@Fullname, Address=@Address, ContactNumber=@ContactNumber, ValidID=@ValidID 
+                                   WHERE Customer_ID=@Customer_ID"
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@Fullname", txtFullName.Text.Trim())
+                    cmd.Parameters.AddWithValue("@Address", txtAddress.Text.Trim())
+                    cmd.Parameters.AddWithValue("@ContactNumber", txtContact.Text.Trim())
+                    cmd.Parameters.AddWithValue("@ValidID", txtValidID.Text.Trim())
+                    cmd.Parameters.AddWithValue("@Customer_ID", idToUpdate)
+
+                    Dim rowsAffected = cmd.ExecuteNonQuery()
+                    If rowsAffected = 0 Then
+                        MessageBox.Show("No record found to update.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Exit Sub
+                    End If
+                End Using
+            End Using
+
+            MessageBox.Show("Record Updated!")
+            LoadData()
+            ClearFields()
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    ' DELETE BUTTON — robust version
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        Dim idToDelete As String = GetCustomerIDFromSelection()
+        If String.IsNullOrWhiteSpace(idToDelete) Then
+            MessageBox.Show("Please select a record to delete.")
+            Exit Sub
+        End If
+
+        If MessageBox.Show("Are you sure you want to delete this record?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+            Exit Sub
+        End If
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                conn.Open()
+                Dim query As String = "DELETE FROM customer WHERE Customer_ID=@Customer_ID"
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@Customer_ID", idToDelete)
+                    Dim rowsDeleted = cmd.ExecuteNonQuery()
+                    If rowsDeleted > 0 Then
+                        MessageBox.Show("Record deleted successfully.")
+                        LoadData()
+                        ClearFields()
+                    Else
+                        MessageBox.Show("No record was deleted. The record might not exist.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    End If
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Error while deleting: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    ' ✅ CLICK ROW IN DATAGRIDVIEW TO FILL TEXTBOXES
+    Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellClick
+        If e.RowIndex >= 0 Then
+            Dim row As DataGridViewRow = DataGridView1.Rows(e.RowIndex)
+            ' Try to get ID using common column names, then populate fields
+            Dim idFound As String = TryGetCellValueByNames(row, "Customer_ID", "CustomerID", "customer_id", "customerid", "ID", "id")
+            txtCustomerID.Text = idFound
+            txtFullName.Text = If(row.Cells("Fullname").Value IsNot Nothing, row.Cells("Fullname").Value.ToString(), "")
+            txtAddress.Text = If(row.Cells("Address").Value IsNot Nothing, row.Cells("Address").Value.ToString(), "")
+            ' Contact column might be named ContactNumber — safe access
+            txtContact.Text = If(CellExists(row, "ContactNumber"), row.Cells(GetColumnIndexByName("ContactNumber")).Value?.ToString(), If(CellExists(row, "Contact"), row.Cells(GetColumnIndexByName("Contact")).Value?.ToString(), ""))
+            txtValidID.Text = If(row.Cells("ValidID").Value IsNot Nothing, row.Cells("ValidID").Value.ToString(), "")
+        End If
+    End Sub
+
+    ' ✅ SEARCH BUTTON
+    Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
+        Using conn As MySqlConnection = db.GetConnection()
+            Dim query As String = "SELECT * FROM customer WHERE Fullname LIKE @search OR Address LIKE @search OR ContactNumber LIKE @search OR ValidID LIKE @search"
+            Dim adapter As New MySqlDataAdapter(query, conn)
+            adapter.SelectCommand.Parameters.AddWithValue("@search", "%" & txtSearch.Text & "%")
+
+            Dim table As New DataTable()
+            adapter.Fill(table)
+            DataGridView1.DataSource = table
+        End Using
+        DataGridView1.ClearSelection()
+    End Sub
+
+    ' ---------- Helper methods ----------
+
+    ' Try getting customer ID from txtCustomerID or currently selected row
+    Private Function GetCustomerIDFromSelection() As String
+        ' 1) if user already has the ID in the hidden textbox, use it
+        If Not String.IsNullOrWhiteSpace(txtCustomerID.Text) Then
+            Return txtCustomerID.Text.Trim()
+        End If
+
+        ' 2) try current row in DataGridView
+        If DataGridView1.CurrentRow IsNot Nothing Then
+            Dim idVal As String = TryGetCellValueByNames(DataGridView1.CurrentRow, "Customer_ID", "CustomerID", "customer_id", "customerid", "ID", "id")
+            If Not String.IsNullOrWhiteSpace(idVal) Then
+                Return idVal.Trim()
+            End If
+        End If
+
+        Return String.Empty
+    End Function
+
+    ' Try retrieve cell value by checking several possible column names (returns first non-empty)
+    Private Function TryGetCellValueByNames(row As DataGridViewRow, ParamArray names() As String) As String
+        For Each name As String In names
+            Dim idx As Integer = GetColumnIndexByName(name)
+            If idx >= 0 Then
+                Dim val = row.Cells(idx).Value
+                If val IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(val.ToString()) Then
+                    Return val.ToString()
+                End If
+            End If
+        Next
+
+        ' fallback: find any column with "id" in its name/property
+        For Each col As DataGridViewColumn In DataGridView1.Columns
+            If Not String.IsNullOrWhiteSpace(col.Name) AndAlso col.Name.ToLower().Contains("id") Then
+                Dim val = row.Cells(col.Index).Value
+                If val IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(val.ToString()) Then
+                    Return val.ToString()
+                End If
+            End If
+            If Not String.IsNullOrWhiteSpace(col.DataPropertyName) AndAlso col.DataPropertyName.ToLower().Contains("id") Then
+                Dim val = row.Cells(col.Index).Value
+                If val IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(val.ToString()) Then
+                    Return val.ToString()
+                End If
+            End If
+        Next
+
+        Return String.Empty
+    End Function
+
+    ' Get column index by name or DataPropertyName (case-insensitive), or -1 if not found
+    Private Function GetColumnIndexByName(columnName As String) As Integer
+        If String.IsNullOrWhiteSpace(columnName) Then Return -1
+        For Each col As DataGridViewColumn In DataGridView1.Columns
+            If String.Equals(col.Name, columnName, StringComparison.OrdinalIgnoreCase) OrElse
+               String.Equals(col.DataPropertyName, columnName, StringComparison.OrdinalIgnoreCase) Then
+                Return col.Index
+            End If
+        Next
+        Return -1
+    End Function
+
+    ' Check if a given cell exists in the row by column name
+    Private Function CellExists(row As DataGridViewRow, columnName As String) As Boolean
+        Return GetColumnIndexByName(columnName) >= 0
+    End Function
+End Class
