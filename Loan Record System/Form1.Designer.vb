@@ -50,6 +50,7 @@ Partial Class Form1
         Me.LogoutToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ExitToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.btnLoadData = New System.Windows.Forms.Button()
+        Me.btnProceedTransaction = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
@@ -70,108 +71,120 @@ Partial Class Form1
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Controls.Add(Me.txtCustomerID)
         Me.GroupBox1.Controls.Add(Me.lblCustomerID)
-        Me.GroupBox1.Location = New System.Drawing.Point(24, 129)
+        Me.GroupBox1.Location = New System.Drawing.Point(125, 125)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(372, 208)
+        Me.GroupBox1.Size = New System.Drawing.Size(478, 329)
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         '
         'lblAddress
         '
         Me.lblAddress.AutoSize = True
-        Me.lblAddress.Location = New System.Drawing.Point(45, 101)
+        Me.lblAddress.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAddress.Location = New System.Drawing.Point(90, 105)
         Me.lblAddress.Name = "lblAddress"
-        Me.lblAddress.Size = New System.Drawing.Size(51, 13)
+        Me.lblAddress.Size = New System.Drawing.Size(76, 20)
         Me.lblAddress.TabIndex = 8
         Me.lblAddress.Text = "Address :"
         '
         'txtAddress
         '
-        Me.txtAddress.Location = New System.Drawing.Point(102, 98)
+        Me.txtAddress.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAddress.Location = New System.Drawing.Point(172, 99)
         Me.txtAddress.Name = "txtAddress"
-        Me.txtAddress.Size = New System.Drawing.Size(211, 20)
+        Me.txtAddress.Size = New System.Drawing.Size(211, 26)
         Me.txtAddress.TabIndex = 1
         '
         'txtValidID
         '
-        Me.txtValidID.Location = New System.Drawing.Point(102, 164)
+        Me.txtValidID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtValidID.Location = New System.Drawing.Point(172, 170)
         Me.txtValidID.Name = "txtValidID"
-        Me.txtValidID.Size = New System.Drawing.Size(211, 20)
+        Me.txtValidID.Size = New System.Drawing.Size(211, 26)
         Me.txtValidID.TabIndex = 7
         '
         'lblValidID
         '
         Me.lblValidID.AutoSize = True
-        Me.lblValidID.Location = New System.Drawing.Point(45, 167)
+        Me.lblValidID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblValidID.Location = New System.Drawing.Point(93, 176)
         Me.lblValidID.Name = "lblValidID"
-        Me.lblValidID.Size = New System.Drawing.Size(50, 13)
+        Me.lblValidID.Size = New System.Drawing.Size(73, 20)
         Me.lblValidID.TabIndex = 1
         Me.lblValidID.Text = "Valid ID :"
         '
         'lblContact
         '
         Me.lblContact.AutoSize = True
-        Me.lblContact.Location = New System.Drawing.Point(6, 131)
+        Me.lblContact.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblContact.Location = New System.Drawing.Point(33, 141)
         Me.lblContact.Name = "lblContact"
-        Me.lblContact.Size = New System.Drawing.Size(90, 13)
+        Me.lblContact.Size = New System.Drawing.Size(133, 20)
         Me.lblContact.TabIndex = 6
         Me.lblContact.Text = "Contact Number :"
         '
         'txtContact
         '
-        Me.txtContact.Location = New System.Drawing.Point(102, 128)
+        Me.txtContact.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtContact.Location = New System.Drawing.Point(172, 135)
         Me.txtContact.Name = "txtContact"
-        Me.txtContact.Size = New System.Drawing.Size(211, 20)
+        Me.txtContact.Size = New System.Drawing.Size(211, 26)
         Me.txtContact.TabIndex = 5
         '
         'txtFullName
         '
-        Me.txtFullName.Location = New System.Drawing.Point(102, 60)
+        Me.txtFullName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtFullName.Location = New System.Drawing.Point(172, 62)
         Me.txtFullName.Name = "txtFullName"
-        Me.txtFullName.Size = New System.Drawing.Size(211, 20)
+        Me.txtFullName.Size = New System.Drawing.Size(211, 26)
         Me.txtFullName.TabIndex = 4
         '
         'lblFullName
         '
         Me.lblFullName.AutoSize = True
-        Me.lblFullName.Location = New System.Drawing.Point(36, 63)
+        Me.lblFullName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblFullName.Location = New System.Drawing.Point(78, 68)
         Me.lblFullName.Name = "lblFullName"
-        Me.lblFullName.Size = New System.Drawing.Size(60, 13)
+        Me.lblFullName.Size = New System.Drawing.Size(88, 20)
         Me.lblFullName.TabIndex = 3
         Me.lblFullName.Text = "Full Name :"
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(51, 80)
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(85, 83)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(0, 13)
+        Me.Label1.Size = New System.Drawing.Size(0, 20)
         Me.Label1.TabIndex = 2
         '
         'txtCustomerID
         '
-        Me.txtCustomerID.Location = New System.Drawing.Point(102, 27)
+        Me.txtCustomerID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCustomerID.Location = New System.Drawing.Point(172, 30)
         Me.txtCustomerID.Name = "txtCustomerID"
         Me.txtCustomerID.ReadOnly = True
-        Me.txtCustomerID.Size = New System.Drawing.Size(211, 20)
+        Me.txtCustomerID.Size = New System.Drawing.Size(211, 26)
         Me.txtCustomerID.TabIndex = 1
         '
         'lblCustomerID
         '
         Me.lblCustomerID.AutoSize = True
-        Me.lblCustomerID.Location = New System.Drawing.Point(25, 30)
+        Me.lblCustomerID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCustomerID.Location = New System.Drawing.Point(59, 33)
         Me.lblCustomerID.Name = "lblCustomerID"
-        Me.lblCustomerID.Size = New System.Drawing.Size(71, 13)
+        Me.lblCustomerID.Size = New System.Drawing.Size(107, 20)
         Me.lblCustomerID.TabIndex = 0
         Me.lblCustomerID.Text = "Customer ID :"
         '
         'DataGridView1
         '
+        Me.DataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.DataGridView1.BackgroundColor = System.Drawing.Color.Beige
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView1.Location = New System.Drawing.Point(446, 95)
+        Me.DataGridView1.Location = New System.Drawing.Point(620, 122)
         Me.DataGridView1.Name = "DataGridView1"
-        Me.DataGridView1.Size = New System.Drawing.Size(590, 310)
+        Me.DataGridView1.Size = New System.Drawing.Size(699, 374)
         Me.DataGridView1.TabIndex = 0
         '
         'btnSave
@@ -179,16 +192,16 @@ Partial Class Form1
         Me.btnSave.BackColor = System.Drawing.Color.PaleGreen
         Me.btnSave.Location = New System.Drawing.Point(6, 20)
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(75, 23)
+        Me.btnSave.Size = New System.Drawing.Size(104, 39)
         Me.btnSave.TabIndex = 1
         Me.btnSave.Text = "Save"
         Me.btnSave.UseVisualStyleBackColor = False
         '
         'btnUpdate
         '
-        Me.btnUpdate.Location = New System.Drawing.Point(87, 20)
+        Me.btnUpdate.Location = New System.Drawing.Point(116, 20)
         Me.btnUpdate.Name = "btnUpdate"
-        Me.btnUpdate.Size = New System.Drawing.Size(75, 23)
+        Me.btnUpdate.Size = New System.Drawing.Size(91, 39)
         Me.btnUpdate.TabIndex = 2
         Me.btnUpdate.Text = "Update"
         Me.btnUpdate.UseVisualStyleBackColor = True
@@ -196,9 +209,9 @@ Partial Class Form1
         'btnDelete
         '
         Me.btnDelete.BackColor = System.Drawing.Color.Salmon
-        Me.btnDelete.Location = New System.Drawing.Point(180, 20)
+        Me.btnDelete.Location = New System.Drawing.Point(213, 20)
         Me.btnDelete.Name = "btnDelete"
-        Me.btnDelete.Size = New System.Drawing.Size(75, 23)
+        Me.btnDelete.Size = New System.Drawing.Size(81, 39)
         Me.btnDelete.TabIndex = 3
         Me.btnDelete.Text = "Delete"
         Me.btnDelete.UseVisualStyleBackColor = False
@@ -217,9 +230,9 @@ Partial Class Form1
         Me.GroupBox2.Controls.Add(Me.btnSave)
         Me.GroupBox2.Controls.Add(Me.btnUpdate)
         Me.GroupBox2.Controls.Add(Me.btnDelete)
-        Me.GroupBox2.Location = New System.Drawing.Point(446, 414)
+        Me.GroupBox2.Location = New System.Drawing.Point(620, 499)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(261, 58)
+        Me.GroupBox2.Size = New System.Drawing.Size(300, 83)
         Me.GroupBox2.TabIndex = 5
         Me.GroupBox2.TabStop = False
         '
@@ -229,9 +242,9 @@ Partial Class Form1
         Me.GroupBox3.Controls.Add(Me.txtSearch)
         Me.GroupBox3.Controls.Add(Me.lblKeyword)
         Me.GroupBox3.Controls.Add(Me.btnSearch)
-        Me.GroupBox3.Location = New System.Drawing.Point(446, 48)
+        Me.GroupBox3.Location = New System.Drawing.Point(620, 68)
         Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(386, 41)
+        Me.GroupBox3.Size = New System.Drawing.Size(429, 48)
         Me.GroupBox3.TabIndex = 6
         Me.GroupBox3.TabStop = False
         '
@@ -264,7 +277,7 @@ Partial Class Form1
         Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(1042, 24)
+        Me.MenuStrip1.Size = New System.Drawing.Size(1604, 24)
         Me.MenuStrip1.TabIndex = 7
         Me.MenuStrip1.Text = "MenuStrip1"
         '
@@ -289,19 +302,30 @@ Partial Class Form1
         '
         'btnLoadData
         '
-        Me.btnLoadData.Location = New System.Drawing.Point(961, 411)
+        Me.btnLoadData.Location = New System.Drawing.Point(1179, 84)
         Me.btnLoadData.Name = "btnLoadData"
-        Me.btnLoadData.Size = New System.Drawing.Size(75, 23)
+        Me.btnLoadData.Size = New System.Drawing.Size(81, 32)
         Me.btnLoadData.TabIndex = 8
         Me.btnLoadData.Text = "Load Data"
         Me.btnLoadData.UseVisualStyleBackColor = True
+        '
+        'btnProceedTransaction
+        '
+        Me.btnProceedTransaction.Location = New System.Drawing.Point(1167, 503)
+        Me.btnProceedTransaction.Name = "btnProceedTransaction"
+        Me.btnProceedTransaction.Size = New System.Drawing.Size(152, 55)
+        Me.btnProceedTransaction.TabIndex = 9
+        Me.btnProceedTransaction.Text = "Proceed to Transaction"
+        Me.btnProceedTransaction.UseVisualStyleBackColor = True
         '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.InactiveCaption
-        Me.ClientSize = New System.Drawing.Size(1042, 483)
+        Me.BackgroundImage = Global.Loan_Record_System.My.Resources.Resources.Screenshot_2025_10_13_005908
+        Me.ClientSize = New System.Drawing.Size(1604, 775)
+        Me.Controls.Add(Me.btnProceedTransaction)
         Me.Controls.Add(Me.btnLoadData)
         Me.Controls.Add(Me.GroupBox3)
         Me.Controls.Add(Me.GroupBox2)
@@ -310,7 +334,7 @@ Partial Class Form1
         Me.Controls.Add(Me.MenuStrip1)
         Me.MainMenuStrip = Me.MenuStrip1
         Me.Name = "Form1"
-        Me.Text = "Form1"
+        Me.Text = "Customer Record"
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -352,4 +376,5 @@ Partial Class Form1
     Friend WithEvents LogoutToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ExitToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents btnLoadData As Button
+    Friend WithEvents btnProceedTransaction As Button
 End Class
